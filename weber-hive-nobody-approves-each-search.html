@@ -10,12 +10,12 @@
 <style>
   :root{
     --ink:#1c2430; --ink-2:#262f3f;
-    --paper:#f6f2e6; --paper-card:#fffdf8;
-    --text:#211e19; --muted:#5c574c;
+    --paper:#ffffff; --paper-card:#f5f7fa;
+    --text:#1f2630; --muted:#4f5866;
     --brass:#a9812f; --brass-bright:#d6b869; --brass-dark:#7c5f22;
-    --line:#dcd2b7;
+    --line:#d6dde6;
     --pass:#3f5d45; --pass-bg:#e9efe7;
-    --fail:#8a3b2e; --fail-bg:#f3e5e0;
+    --fail:#b3261e; --fail-bg:#fdecea;
     --warn:#8a6a1f; --warn-bg:#f4ecd6;
     --shadow: 0 10px 30px rgba(28,36,48,0.12);
   }
@@ -31,11 +31,11 @@
 
   header.hero{
     background: radial-gradient(1100px 380px at 12% -10%, rgba(214,184,105,0.20), transparent 60%), linear-gradient(180deg, var(--ink) 0%, var(--ink-2) 100%);
-    color:#efe9d8; padding:64px 0 48px;
+    color:#eef2f7; padding:64px 0 48px;
   }
   .kicker{ font-family:"IBM Plex Mono", monospace; font-size:12.5px; letter-spacing:0.14em; text-transform:uppercase; color:var(--brass-bright); margin-bottom:18px; }
-  header.hero h1{ font-size:clamp(2.1rem, 5vw, 3.4rem); line-height:1.06; margin:0 0 18px; color:#faf6ea; }
-  .subhead{ font-size:1.12rem; color:#c9c3ae; max-width:660px; margin:0; }
+  header.hero h1{ font-size:clamp(2.1rem, 5vw, 3.4rem); line-height:1.06; margin:0 0 18px; color:#f7f9fc; }
+  .subhead{ font-size:1.12rem; color:#c9d3df; max-width:660px; margin:0; }
 
   main{ padding:56px 0 40px; }
   section{ margin-bottom:64px; }
@@ -88,7 +88,7 @@
   /* MISUSE DATABASE */
   .misuse-controls{ display:flex; gap:8px; margin-bottom:18px; flex-wrap:wrap; }
   .filter-btn{ font-family:"IBM Plex Mono",monospace; font-size:12px; padding:8px 14px; border-radius:20px; border:1px solid var(--line); background:#fff; cursor:pointer; color:var(--muted); }
-  .filter-btn.active{ background:var(--ink); color:#faf6ea; border-color:var(--ink); }
+  .filter-btn.active{ background:var(--ink); color:#f7f9fc; border-color:var(--ink); }
   .case-grid{ display:grid; grid-template-columns:repeat(auto-fill, minmax(270px,1fr)); gap:14px; }
   .case-card{ background:var(--paper-card); border:1px solid var(--line); border-radius:10px; padding:18px; }
   .case-top{ display:flex; justify-content:space-between; align-items:flex-start; gap:8px; margin-bottom:8px; }
@@ -104,13 +104,13 @@
   table.field-table{ width:100%; border-collapse:collapse; font-size:13.5px; min-width:640px; }
   table.field-table th, table.field-table td{ padding:10px 12px; border:1px solid var(--line); text-align:left; vertical-align:top; }
   table.field-table th{ font-family:"IBM Plex Mono",monospace; font-size:11px; text-transform:uppercase; letter-spacing:0.04em; background:var(--ink); color:var(--brass-bright); }
-  table.field-table td.field-name{ font-family:"IBM Plex Mono",monospace; font-weight:600; font-size:12.5px; background:#faf6ea; }
+  table.field-table td.field-name{ font-family:"IBM Plex Mono",monospace; font-weight:600; font-size:12.5px; background:#f7f9fc; }
   table.field-table td .yn{ font-weight:700; }
   table.field-table td .yes{ color:var(--pass); }
   table.field-table td .no{ color:var(--fail); }
   table.field-table td .partial{ color:var(--warn); }
 
-  .takeaway{ background:linear-gradient(180deg, var(--ink) 0%, var(--ink-2) 100%); color:#efe9d8; border-radius:14px; padding:40px 32px; text-align:center; }
+  .takeaway{ background:linear-gradient(180deg, var(--ink) 0%, var(--ink-2) 100%); color:#eef2f7; border-radius:14px; padding:40px 32px; text-align:center; }
   .takeaway .eyebrow{ color:var(--brass-bright); }
   .takeaway p.big{ font-family:"Fraunces",serif; font-weight:600; font-size:clamp(1.25rem,3vw,1.7rem); max-width:680px; margin:0 auto; line-height:1.4; }
 
@@ -128,9 +128,68 @@
     .calc-input-row{ flex-wrap:wrap; }
     .flow-step .step-head{ flex-wrap:wrap; } .step-who{ white-space:normal; }
   }
+.hbx-top{margin:0}
+.hb-bar{background:#0d0b0a;border-bottom:1px solid #3a2f1c;padding:10px 20px}
+.hb-bar a{display:flex;align-items:center;gap:12px;max-width:1100px;margin:0 auto;text-decoration:none}
+.hb-bar img{width:52px;height:52px;border-radius:4px;display:block;flex:none}
+.hb-name{font-family:'Cinzel','Trajan Pro',Georgia,serif;color:#d4af37;font-size:16px;letter-spacing:.14em;text-transform:uppercase;line-height:1.2;display:block}
+.hb-sub{font-family:Georgia,serif;font-style:italic;color:#b8956a;font-size:12.5px;display:block;margin-top:2px}
+.hb-line-top{font-family:Georgia,serif;color:#e8d9b5;font-size:12.5px;display:block;margin-top:3px;line-height:1.4}
+.hbx-slim{background:#0e2438;color:#dbe7f0;font:600 14px/1.4 Arial,sans-serif;padding:7px 20px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.hbx-slim a{color:#F3E3B3;text-decoration:underline}
+.hb-foot{background:#0d0b0a;color:#b8956a;text-align:center;padding:26px 20px 30px;font-family:Georgia,serif;line-height:1.5}
+.hb-foot img{width:52px;height:52px;display:block;margin:0 auto 10px}
+.hb-foot .hb-name,.hb-foot .hb-sub{display:block}
+.hb-foot .hb-tag{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:#8a7650;margin-top:8px;display:block}
+.hb-line{max-width:720px;margin:14px auto 0;color:#e8d9b5;font-size:15.5px;line-height:1.5}
+.hb-tips{margin:16px 0 4px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.hb-btn{display:inline-block;border:2px solid #d4af37;background:#d4af37;color:#0d0b0a!important;font:700 15px Georgia,serif;padding:10px 18px;border-radius:6px;text-decoration:none!important}
+.hb-btn2{background:transparent;color:#d4af37!important}
+.hb-small{font-size:12.5px;color:#8a7650;margin:6px 0 0}
+.hb-small a{color:#d4af37;text-decoration:underline}
+.hb-foot p{max-width:720px;margin-left:auto!important;margin-right:auto!important}
+.hbx-tools{max-width:980px;margin:14px auto 4px;padding:0 20px;display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start;font-family:Arial,sans-serif;position:relative;z-index:2}
+.hbx-tool{display:inline-block;font:700 15px Arial,sans-serif;color:#13233F!important;background:#fff;border:1px solid #c8cfd6;border-radius:6px;padding:9px 13px;text-decoration:none!important;cursor:pointer;line-height:1.2}
+.hbx-tool:hover{border-color:#13233F}.hbx-cnchip b{color:#1f5f9e;font-family:ui-monospace,Menlo,monospace}
+.hbx-jump{flex-basis:100%;order:5;border:1px solid #c8cfd6;border-radius:6px;background:#fff;color:#13233F}.hbx-jump summary{cursor:pointer;padding:9px 13px;font:700 15px Arial,sans-serif}
+.hbx-jump ol{margin:0;padding:4px 16px 12px 36px}.hbx-jump li{margin:6px 0;font-size:16.5px}.hbx-jump a{color:#13233F}
+.hbx-shelfwrap{background:#0e2438;color:#dbe7f0;padding:26px 20px 30px;font:16px/1.5 Arial,sans-serif;margin-top:48px;position:relative;z-index:1}
+.hbx-shelfwrap .in{max-width:900px;margin:0 auto}
+.hbx-shelf{border:2px dashed #9fd0ee;border-radius:10px;padding:16px 18px}
+.hbx-cn-big{font:600 17px ui-monospace,Menlo,monospace;margin-bottom:12px;color:#fff}.hbx-cn-big b{color:#9fd0ee}
+.hbx-nav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.hbx-nav-btn{flex:1;min-width:220px;background:#12304a;border:1px solid #4d86ad;border-radius:8px;padding:12px 14px;color:#fff!important;text-decoration:none!important;font-size:16px}.hbx-nav-btn b{color:#9fd0ee;font-family:ui-monospace,Menlo,monospace}.hbx-off{opacity:.5}
+.hbx-list summary{cursor:pointer;font-weight:700;padding:6px 0}.hbx-list ol{list-style:none;margin:6px 0 0;padding:0}.hbx-list li{padding:6px 0;border-bottom:1px solid #2b4a63}.hbx-list a{color:#fff!important;text-decoration:none}
+.hbx-shelf-head{color:#9fd0ee;font:600 13px ui-monospace,Menlo,monospace;letter-spacing:.1em}.hbx-cn{font-family:ui-monospace,Menlo,monospace;color:#9fd0ee;margin-right:6px}
+.hbx-find{margin:14px 0 4px}.hbx-find label{display:block;font-weight:700;margin-bottom:6px}.hbx-find div{display:flex;gap:8px;flex-wrap:wrap}.hbx-find input{flex:1;min-width:0;width:100%;padding:12px 14px;font-size:17px;border:2px solid #4d86ad;border-radius:6px;color:#13233F;background:#fff}.hbx-find button{padding:12px 18px;font-size:16px;font-weight:700;background:#9fd0ee;color:#0e2438;border:0;border-radius:6px;cursor:pointer}
+.hbx-search{font-size:15px;margin-top:12px}.hbx-search a,.hbx-search b{color:#9fd0ee}
+.hbx-totop{display:none;position:fixed;right:16px;bottom:16px;z-index:50;background:#0e2438;color:#fff!important;border:2px solid #9fd0ee;border-radius:24px;padding:10px 16px;font:700 15px Arial,sans-serif;text-decoration:none!important;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.hbx-dates{font-family:ui-monospace,Menlo,monospace;font-size:13px}
+@media(max-width:600px){.hb-bar img{width:38px;height:38px}.hb-line-top{font-size:11.5px}}
+@media print{.hbx-tools,.hbx-totop{display:none}}
+/* Text sizes matched to the other Hive repos (Nov. 2, 2026): 19px reading text */
+main p:not(.hbx-dates),main li,article p,article li,section p,section li,.wrap > p:not(.subhead):not(.hbx-dates),.callout p,.note,.lede,.acc-inner p,blockquote p{font-size:19px!important;line-height:1.6}
+details li,details p,td,.flip-back,.flip-card-back,.card p,.sources-list li,dl dd,.q-answer p,.faq p{font-size:17px!important;line-height:1.55}
+.hero-stat .lbl,.stat .lbl,.who{font-size:13px!important}
+.subhead,.pull{font-size:19px!important;line-height:1.55}
+.tl-body,.case-outcome,.fail-desc,.caution,.tl-desc,blockquote{font-size:17px!important;line-height:1.55}
+.clause-quote,.compare-card .desc,.case-desc,.member-card .desc,.clause-teaser,.path-detail,.hedge{font-size:17px!important;line-height:1.55}
+.caveat,.case-dept,.rubric-item,.compare-card .label{font-size:15px!important}
+.case-cite,.loop-node,.cards-note{font-size:15px!important}
+.flip-back .val{font-size:16px!important}
+.hbx-dates{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:13px;letter-spacing:.03em;margin:8px 0 24px;color:#c9d3df;position:relative}
+.sv-note{max-width:900px;margin:36px auto 0;padding:20px 20px 8px;border-top:1px solid #d6dde6;font-size:16px;line-height:1.6;color:#2c3440}
+.sv-note .wrap{max-width:none;padding:0}
+.sv-note li{font-size:16px!important}
+.hb-foot .hb-name{font-size:16px}
+.hbx-tools{margin-bottom:14px}
+.hbx-shelfwrap+.hb-foot{margin-top:0}
+.hbx-shelf details.hbx-list li,.hbx-shelf details.hbx-list p{font-size:16px!important}
 </style>
 </head>
 <body>
+<div class="hbx-top"><div class="hb-bar"><a href="https://webercountyhive.substack.com/" target="_blank" rel="noopener"><img src="uhp-badge.png" alt="Utah Hive Politics logo"><span><span class="hb-name">Utah Hive Politics</span><span class="hb-sub">from the publisher of The Weber County Hive</span><span class="hb-line-top">The people's publication. We investigate what's best for the public as a whole, not any party or special interest.</span></span></a></div>
+<div class="hbx-slim"><span>Surveillance · SV 100.02</span><span><a href="index.html">← All Surveillance articles</a> · <a href="https://weber-county-hive.github.io/-weber-county-hive-index/">← Hive library (every repo)</a></span></div></div>
 <a class="skip-link" href="#main">Skip to content</a>
 
 <header class="hero">
@@ -138,6 +197,7 @@
     <div class="kicker">The Weber County Hive · Surveillance Investigation</div>
     <h1>Nobody Approves<br>Each Search</h1>
     <p class="subhead">A Flock search happens the moment an officer types a plate. Nothing stops it, checks it, or confirms it before the results come back. Here is exactly who is supposed to be watching — and when they actually look.</p>
+    <p class="hbx-dates">Posted Aug. 18, 2026 &middot; Updated Oct. 7, 2026 &middot; Page look updated Nov. 2, 2026</p>
   </div>
 </header>
 
@@ -203,7 +263,7 @@
   </div>
 </main>
 
-<footer>
+<div class="sv-note">
   <div class="wrap">
     <strong style="color:var(--ink);">Sources &amp; methodology</strong>
     <ul class="sources-list">
@@ -225,7 +285,9 @@
     <p style="margin-top:16px;">This page makes no claim that every search lacking a documented reason was unlawful, or that any named agency acted in bad faith. It documents what the process requires, what the records show was actually captured, and where the two diverge.</p>
     <p style="margin-bottom:0; margin-top:16px;">Part of a nine-part series on ALPR and privacy oversight in Weber County. &larr; <a href="weber-hive-5-million-searches.html">Article 1: Ten Cameras, Five Million Searches</a> &nbsp;|&nbsp; <a href="index.html">All articles</a> &nbsp;|&nbsp; <a href="weber-hive-camera-said-match.html">Article 3: The Camera Said &ldquo;Match.&rdquo; &rarr;</a></p>
   </div>
-</footer>
+</div>
+<div class="hbx-shelfwrap"><div class="in"><div class="hbx-shelf" id="hbx-shelf"></div></div></div>
+<div class="hb-foot"><img src="hive-bee.png" alt=""><span class="hb-name">Utah Hive Politics</span><span class="hb-sub">from the publisher of The Weber County Hive</span><span class="hb-tag">Independent &middot; Accountability &middot; Journalism</span><p class="hb-line">The Weber County Hive and Utah Hive Politics: the people's publication. We investigate what's best for the public as a whole, not for any party or special interest group. We report public records. You decide.</p><p class="hb-tips"><a class="hb-btn" href="https://weber-county-hive.github.io/-weber-county-hive-index/tips.html#send">Send a tip</a><a class="hb-btn hb-btn2" href="https://weber-county-hive.github.io/-weber-county-hive-index/tips.html">Tips we checked</a><a class="hb-btn hb-btn2" href="https://weber-county-hive.github.io/-weber-county-hive-index/tips.html#send">See a mistake? Tell us</a></p><p class="hb-small">We never name tipsters. When we correct a page, the fix and its date are shown on the page.</p><p class="hb-small"><a href="index.html">All Surveillance articles</a> · <a href="https://weber-county-hive.github.io/-weber-county-hive-index/">Master Index (Hive library)</a> · <a href="https://webercountyhive.substack.com/">Read on Substack</a></p></div>
 
 <script>
 (function(){
@@ -428,6 +490,7 @@
   renderFieldTable();
 })();
 </script>
+<script src="sv-shelf.js?v=1"></script>
 <script data-goatcounter="https://weberhive.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>
