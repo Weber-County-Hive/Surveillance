@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Where Utah's License Plate Data Goes, and What the Public Can See — Weber County Hive</title>
+<meta name="description" content="Utah law protects identifiable plate data government agencies keep. A 2027 bill, S.B. 34, would require agency ownership and control of data and public anonymized audits. Which agencies outside Utah can search Utah plate data is still an open question.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;0,9..144,900;1,9..144,500&family=Source+Serif+4:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#1c2430; --ink-2:#262f3f;
+    --paper:#ffffff; --paper-card:#f5f7fa;
+    --text:#1f2630; --muted:#4f5866;
+    --brass:#a9812f; --brass-bright:#d6b869; --brass-dark:#7c5f22;
+    --line:#d6dde6;
+    --help:#3f5d45; --help-bg:#e9efe7;
+    --mixed:#8a6a1f; --mixed-bg:#f4ecd6;
+    --harm:#b3261e; --harm-bg:#fdecea;
+    --dead:#4a5160; --dead-bg:#eceff3;
+    --shadow: 0 10px 30px rgba(28,36,48,0.12);
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{ margin:0; background:var(--paper); color:var(--text); font-family:"Source Serif 4", Georgia, serif; line-height:1.6; -webkit-font-smoothing:antialiased; }
+  h1,h2,h3,.display{ font-family:"Fraunces", Georgia, serif; font-weight:700; letter-spacing:-0.01em; }
+  .mono{ font-family:"IBM Plex Mono", monospace; letter-spacing:0.02em; }
+  a{ color:var(--brass-dark); }
+  .wrap{ max-width:1000px; margin:0 auto; padding:0 24px; }
+  .skip-link{position:absolute;left:-9999px;top:0;background:var(--ink);color:#fff;padding:10px 16px;z-index:100;}
+  .skip-link:focus{left:16px;top:16px;}
+
+  header.hero{
+    background: radial-gradient(1100px 380px at 12% -10%, rgba(214,184,105,0.20), transparent 60%), linear-gradient(180deg, var(--ink) 0%, var(--ink-2) 100%);
+    color:#eef2f7; padding:56px 0 44px;
+  }
+  .breadcrumb{ font-family:"IBM Plex Mono",monospace; font-size:12px; color:#a7b3c2; margin-bottom:14px; }
+  .breadcrumb a{ color:#a7b3c2; }
+  .kicker{ font-family:"IBM Plex Mono", monospace; font-size:12.5px; letter-spacing:0.14em; text-transform:uppercase; color:var(--brass-bright); margin-bottom:18px; }
+  header.hero h1{ font-size:clamp(1.9rem, 4.4vw, 2.9rem); line-height:1.12; margin:0 0 18px; color:#f7f9fc; }
+  .subhead{ font-size:1.06rem; color:#c9d3df; max-width:700px; margin:0 0 30px; }
+  .hero-stats{ display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:rgba(214,184,105,0.25); border:1px solid rgba(214,184,105,0.25); border-radius:10px; overflow:hidden; }
+  .hero-stat{ background:rgba(20,26,36,0.65); padding:16px 14px; }
+  .hero-stat .num{ font-family:"Fraunces",serif; font-weight:700; font-size:1.3rem; color:var(--brass-bright); }
+  .hero-stat .lbl{ font-size:11.5px; color:#a7b3c2; margin-top:4px; line-height:1.4; }
+  @media (max-width:680px){ .hero-stats{ grid-template-columns:repeat(2,1fr); } }
+
+  main{ padding:52px 0 40px; }
+  section{ margin-bottom:56px; }
+  h2.section-title{ font-size:clamp(1.4rem,2.8vw,1.9rem); margin:0 0 8px; color:var(--ink); }
+  .section-sub{ color:var(--muted); font-size:1.0rem; max-width:700px; margin:0 0 24px; }
+  .eyebrow{ font-family:"IBM Plex Mono", monospace; font-size:11.5px; letter-spacing:0.12em; text-transform:uppercase; color:var(--brass-dark); margin-bottom:10px; }
+  .card{ background:var(--paper-card); border:1px solid var(--line); border-radius:12px; box-shadow:var(--shadow); padding:24px; }
+
+  .finding-block{ border-left:4px solid var(--brass); background:var(--paper-card); padding:20px 24px; border-radius:0 10px 10px 0; box-shadow:var(--shadow); margin:32px 0; }
+  .finding-block .q{ font-family:"Fraunces",serif; font-weight:600; font-size:1.15rem; margin:0 0 8px; }
+  .finding-block p{ margin:0; font-size:14.5px; color:var(--muted); }
+  .finding-block.quote{ border-left-color:var(--harm); }
+  .finding-block blockquote{ font-family:"Fraunces",serif; font-style:italic; font-size:1.1rem; color:var(--ink); margin:0 0 8px; line-height:1.5; }
+  .finding-block cite{ font-family:"IBM Plex Mono",monospace; font-style:normal; font-size:12px; color:var(--muted); }
+
+  .unknown-banner{ background:var(--dead-bg); border:1px solid var(--dead); border-radius:10px; padding:16px 20px; margin-bottom:24px; display:flex; gap:14px; align-items:flex-start; }
+  .unknown-banner .icon{ font-family:"IBM Plex Mono",monospace; font-weight:700; font-size:16px; color:var(--dead); flex-shrink:0; }
+  .unknown-banner p{ margin:0; font-size:14px; color:var(--dead); }
+
+  .rubric-row{ display:grid; grid-template-columns:repeat(auto-fit, minmax(150px,1fr)); gap:8px; margin-top:10px; }
+  .rubric-item{ font-size:12.5px; background:var(--paper); border:1px solid var(--line); border-radius:6px; padding:8px 10px; }
+  .rubric-item .dim{ font-family:"IBM Plex Mono",monospace; font-size:9.5px; text-transform:uppercase; color:var(--muted); display:block; margin-bottom:3px; }
+
+  .takeaway{ background:linear-gradient(180deg, var(--ink) 0%, var(--ink-2) 100%); color:#eef2f7; border-radius:14px; padding:36px 30px; text-align:center; }
+  .takeaway .eyebrow{ color:var(--brass-bright); }
+  .takeaway p.big{ font-family:"Fraunces",serif; font-weight:600; font-size:clamp(1.2rem,2.8vw,1.55rem); max-width:720px; margin:0 auto; line-height:1.45; }
+
+  footer{ border-top:1px solid var(--line); padding:28px 0 56px; font-size:13px; color:var(--muted); }
+  footer a{ color:var(--brass-dark); }
+  .sources-list{ margin-top:10px; padding-left:18px; }
+  .sources-list li{ margin-bottom:4px; }
+  ::selection{ background:var(--brass-bright); color:var(--ink); }
+  @media (prefers-reduced-motion: reduce){ *{ transition:none !important; } }
+
+
+  /* Shared additions for Articles 11-12 */
+  .timeline{ border-left:3px solid var(--line); margin-left:8px; padding-left:22px; }
+  .tl-item{ position:relative; margin-bottom:10px; }
+  .tl-item::before{ content:""; position:absolute; left:-30px; top:14px; width:13px; height:13px; border-radius:50%; background:var(--paper); border:3px solid var(--brass); }
+  .tl-btn{ width:100%; text-align:left; background:var(--paper-card); border:1px solid var(--line); border-radius:10px; padding:12px 16px; cursor:pointer; font:inherit; color:var(--text); display:flex; gap:14px; align-items:baseline; flex-wrap:wrap; }
+  .tl-btn:hover, .tl-btn:focus-visible{ border-color:var(--brass); outline:none; }
+  .tl-date{ font-family:"IBM Plex Mono",monospace; font-size:12.5px; font-weight:700; color:var(--brass-dark); min-width:92px; }
+  .tl-title{ font-family:"Fraunces",serif; font-weight:600; font-size:1.05rem; flex:1; min-width:200px; }
+  .tl-tag{ font-family:"IBM Plex Mono",monospace; font-size:10.5px; text-transform:uppercase; padding:3px 9px; border-radius:999px; background:var(--mixed-bg); color:var(--mixed); }
+  .tl-tag.utah{ background:var(--help-bg); color:var(--help); }
+  .tl-tag.misuse{ background:var(--harm-bg); color:var(--harm); }
+  .tl-body{ display:none; background:var(--paper); border-left:4px solid var(--brass); border-radius:0 10px 10px 0; padding:14px 18px; margin:6px 0 4px; font-size:15px; color:var(--muted); }
+  .tl-body.open{ display:block; }
+  .tl-body .src{ font-family:"IBM Plex Mono",monospace; font-size:12px; margin-top:8px; display:block; }
+  .filter-row{ display:flex; flex-wrap:wrap; gap:8px; margin-bottom:18px; }
+  .filter-btn{ font-family:"IBM Plex Mono",monospace; font-size:13px; padding:9px 15px; border-radius:20px; border:1px solid var(--line); background:#fff; cursor:pointer; color:var(--muted); }
+  .filter-btn.active{ background:var(--ink); color:#f7f9fc; border-color:var(--ink); }
+  #map{ height:460px; border-radius:12px; border:1px solid var(--line); box-shadow:var(--shadow); }
+  .map-note{ font-size:13px; color:var(--muted); margin-top:8px; }
+  .mermaid-wrap{ background:var(--paper-card); border:1px solid var(--line); border-radius:12px; padding:20px; overflow-x:auto; box-shadow:var(--shadow); }
+  .mermaid-wrap .mermaid{ font-size:20px; min-width:640px; }
+  .ask-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(270px,1fr)); gap:16px; }
+  .ask-card{ background:var(--paper-card); border:1px solid var(--line); border-radius:12px; padding:20px; }
+  .ask-card .who{ font-family:"IBM Plex Mono",monospace; font-size:11.5px; text-transform:uppercase; letter-spacing:0.08em; color:var(--brass-dark); font-weight:700; margin-bottom:10px; }
+  .ask-card ul{ margin:0; padding-left:18px; font-size:15px; }
+  .ask-card li{ margin-bottom:8px; }
+  .two-col{ display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  @media (max-width:680px){ .two-col{ grid-template-columns:1fr; } }
+  .col-card{ border-radius:12px; padding:20px; border:2px solid var(--line); background:var(--paper-card); }
+  .col-card h3{ margin:0 0 10px; font-size:1.1rem; }
+  .col-card.changed{ border-color:var(--help); }
+  .col-card.unchanged{ border-color:var(--harm); }
+  .col-card ul{ margin:0; padding-left:18px; font-size:15px; color:var(--text); }
+  .col-card li{ margin-bottom:8px; }
+  details.sources{ border-top:1px solid var(--line); padding-top:14px; }
+  details.sources summary{ cursor:pointer; font-family:"IBM Plex Mono",monospace; font-weight:700; color:var(--ink); font-size:14px; }
+  .qa{ border:1px solid var(--line); border-radius:12px; background:var(--paper-card); margin-bottom:14px; overflow:hidden; }
+  .qa-btn{ width:100%; text-align:left; background:none; border:none; padding:18px 20px; cursor:pointer; font:inherit; display:flex; gap:14px; align-items:flex-start; }
+  .qa-btn:focus-visible{ outline:3px solid var(--brass); }
+  .qa-num{ font-family:"IBM Plex Mono",monospace; font-weight:700; color:var(--brass-dark); font-size:14px; padding-top:3px; }
+  .qa-q{ font-family:"Fraunces",serif; font-weight:600; font-size:1.18rem; color:var(--ink); flex:1; }
+  .qa-where{ display:block; font-family:"IBM Plex Mono",monospace; font-size:12px; color:var(--muted); font-weight:400; margin-top:4px; }
+  .qa-body{ display:none; padding:0 20px 20px; }
+  .qa-body.open{ display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  @media (max-width:680px){ .qa-body.open{ grid-template-columns:1fr; } }
+  .qa-col{ border-radius:10px; padding:14px 16px; font-size:15px; }
+  .qa-col h4{ margin:0 0 8px; font-family:"IBM Plex Mono",monospace; font-size:11.5px; text-transform:uppercase; letter-spacing:0.08em; }
+  .qa-col.said{ background:var(--mixed-bg); } .qa-col.said h4{ color:var(--mixed); }
+  .qa-col.record{ background:var(--help-bg); } .qa-col.record h4{ color:var(--help); }
+  .qa-col p{ margin:0 0 8px; } .qa-col p:last-child{ margin-bottom:0; }
+  .pattern-tag{ display:inline-block; margin-top:8px; font-family:"IBM Plex Mono",monospace; font-size:11px; padding:3px 9px; border-radius:999px; background:var(--dead-bg); color:var(--dead); }
+  .camps{ display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px; }
+  .camp{ background:var(--paper-card); border:1px solid var(--line); border-radius:12px; padding:18px; }
+  .camp h3{ margin:0 0 6px; font-size:1.05rem; }
+  .camp p{ margin:0; font-size:15px; color:var(--muted); }
+
+
+  .chart-grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:18px; }
+  .chart-card{ background:var(--paper-card); border:1px solid var(--line); border-radius:12px; padding:18px; box-shadow:var(--shadow); min-width:0; }
+  .chart-card h3{ margin:0 0 4px; font-size:1.08rem; }
+  .chart-card .chart-sub{ font-size:13px; color:var(--muted); margin:0 0 12px; }
+  .chart-box{ position:relative; height:300px; }
+  .table-wrap{ overflow-x:auto; border:1px solid var(--line); border-radius:12px; background:var(--paper-card); box-shadow:var(--shadow); }
+  table.data{ width:100%; border-collapse:collapse; font-size:15px; min-width:560px; }
+  table.data th{ background:var(--ink); color:#f7f9fc; text-align:left; padding:10px 12px; font-family:"IBM Plex Mono",monospace; font-size:12px; text-transform:uppercase; letter-spacing:0.05em; cursor:pointer; }
+  table.data td{ padding:10px 12px; border-top:1px solid var(--line); vertical-align:top; }
+  table.data tr:nth-child(even) td{ background:var(--paper); }
+  .yes{ color:var(--help); font-weight:700; } .no{ color:var(--harm); font-weight:700; }
+.hbx-top{margin:0}
+.hb-bar{background:#0d0b0a;border-bottom:1px solid #3a2f1c;padding:10px 20px}
+.hb-bar a{display:flex;align-items:center;gap:12px;max-width:1100px;margin:0 auto;text-decoration:none}
+.hb-bar img{width:52px;height:52px;border-radius:4px;display:block;flex:none}
+.hb-name{font-family:'Cinzel','Trajan Pro',Georgia,serif;color:#d4af37;font-size:16px;letter-spacing:.14em;text-transform:uppercase;line-height:1.2;display:block}
+.hb-sub{font-family:Georgia,serif;font-style:italic;color:#b8956a;font-size:12.5px;display:block;margin-top:2px}
+.hb-line-top{font-family:Georgia,serif;color:#e8d9b5;font-size:12.5px;display:block;margin-top:3px;line-height:1.4}
+.hbx-slim{background:#0e2438;color:#dbe7f0;font:600 14px/1.4 Arial,sans-serif;padding:7px 20px;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.hbx-slim a{color:#F3E3B3;text-decoration:underline}
+.hb-foot{background:#0d0b0a;color:#b8956a;text-align:center;padding:26px 20px 30px;font-family:Georgia,serif;line-height:1.5}
+.hb-foot img{width:52px;height:52px;display:block;margin:0 auto 10px}
+.hb-foot .hb-name,.hb-foot .hb-sub{display:block}
+.hb-foot .hb-tag{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:#8a7650;margin-top:8px;display:block}
+.hb-line{max-width:720px;margin:14px auto 0;color:#e8d9b5;font-size:15.5px;line-height:1.5}
+.hb-tips{margin:16px 0 4px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.hb-btn{display:inline-block;border:2px solid #d4af37;background:#d4af37;color:#0d0b0a!important;font:700 15px Georgia,serif;padding:10px 18px;border-radius:6px;text-decoration:none!important}
+.hb-btn2{background:transparent;color:#d4af37!important}
+.hb-small{font-size:12.5px;color:#8a7650;margin:6px 0 0}
+.hb-small a{color:#d4af37;text-decoration:underline}
+.hb-foot p{max-width:720px;margin-left:auto!important;margin-right:auto!important}
+.hbx-tools{max-width:980px;margin:14px auto 4px;padding:0 20px;display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start;font-family:Arial,sans-serif;position:relative;z-index:2}
+.hbx-tool{display:inline-block;font:700 15px Arial,sans-serif;color:#13233F!important;background:#fff;border:1px solid #c8cfd6;border-radius:6px;padding:9px 13px;text-decoration:none!important;cursor:pointer;line-height:1.2}
+.hbx-tool:hover{border-color:#13233F}.hbx-cnchip b{color:#1f5f9e;font-family:ui-monospace,Menlo,monospace}
+.hbx-jump{flex-basis:100%;order:5;border:1px solid #c8cfd6;border-radius:6px;background:#fff;color:#13233F}.hbx-jump summary{cursor:pointer;padding:9px 13px;font:700 15px Arial,sans-serif}
+.hbx-jump ol{margin:0;padding:4px 16px 12px 36px}.hbx-jump li{margin:6px 0;font-size:16.5px}.hbx-jump a{color:#13233F}
+.hbx-shelfwrap{background:#0e2438;color:#dbe7f0;padding:26px 20px 30px;font:16px/1.5 Arial,sans-serif;margin-top:48px;position:relative;z-index:1}
+.hbx-shelfwrap .in{max-width:900px;margin:0 auto}
+.hbx-shelf{border:2px dashed #9fd0ee;border-radius:10px;padding:16px 18px}
+.hbx-cn-big{font:600 17px ui-monospace,Menlo,monospace;margin-bottom:12px;color:#fff}.hbx-cn-big b{color:#9fd0ee}
+.hbx-nav{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.hbx-nav-btn{flex:1;min-width:220px;background:#12304a;border:1px solid #4d86ad;border-radius:8px;padding:12px 14px;color:#fff!important;text-decoration:none!important;font-size:16px}.hbx-nav-btn b{color:#9fd0ee;font-family:ui-monospace,Menlo,monospace}.hbx-off{opacity:.5}
+.hbx-list summary{cursor:pointer;font-weight:700;padding:6px 0}.hbx-list ol{list-style:none;margin:6px 0 0;padding:0}.hbx-list li{padding:6px 0;border-bottom:1px solid #2b4a63}.hbx-list a{color:#fff!important;text-decoration:none}
+.hbx-shelf-head{color:#9fd0ee;font:600 13px ui-monospace,Menlo,monospace;letter-spacing:.1em}.hbx-cn{font-family:ui-monospace,Menlo,monospace;color:#9fd0ee;margin-right:6px}
+.hbx-find{margin:14px 0 4px}.hbx-find label{display:block;font-weight:700;margin-bottom:6px}.hbx-find div{display:flex;gap:8px;flex-wrap:wrap}.hbx-find input{flex:1;min-width:0;width:100%;padding:12px 14px;font-size:17px;border:2px solid #4d86ad;border-radius:6px;color:#13233F;background:#fff}.hbx-find button{padding:12px 18px;font-size:16px;font-weight:700;background:#9fd0ee;color:#0e2438;border:0;border-radius:6px;cursor:pointer}
+.hbx-search{font-size:15px;margin-top:12px}.hbx-search a,.hbx-search b{color:#9fd0ee}
+.hbx-totop{display:none;position:fixed;right:16px;bottom:16px;z-index:50;background:#0e2438;color:#fff!important;border:2px solid #9fd0ee;border-radius:24px;padding:10px 16px;font:700 15px Arial,sans-serif;text-decoration:none!important;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+.hbx-dates{font-family:ui-monospace,Menlo,monospace;font-size:13px}
+@media(max-width:600px){.hb-bar img{width:38px;height:38px}.hb-line-top{font-size:11.5px}}
+@media print{.hbx-tools,.hbx-totop{display:none}}
+/* Text sizes matched to the other Hive repos (Nov. 2, 2026): 19px reading text */
+main p:not(.hbx-dates),main li,article p,article li,section p,section li,.wrap > p:not(.subhead):not(.hbx-dates),.callout p,.note,.lede,.acc-inner p,blockquote p{font-size:19px!important;line-height:1.6}
+details li,details p,td,.flip-back,.flip-card-back,.card p,.sources-list li,dl dd,.q-answer p,.faq p{font-size:17px!important;line-height:1.55}
+.hero-stat .lbl,.stat .lbl,.who{font-size:13px!important}
+.subhead,.pull{font-size:19px!important;line-height:1.55}
+.tl-body,.case-outcome,.fail-desc,.caution,.tl-desc,blockquote{font-size:17px!important;line-height:1.55}
+.clause-quote,.compare-card .desc,.case-desc,.member-card .desc,.clause-teaser,.path-detail,.hedge{font-size:17px!important;line-height:1.55}
+.caveat,.case-dept,.rubric-item,.compare-card .label{font-size:15px!important}
+.case-cite,.loop-node,.cards-note{font-size:15px!important}
+.flip-back .val{font-size:16px!important}
+.hbx-dates{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:13px;letter-spacing:.03em;margin:8px 0 24px;color:#c9d3df;position:relative}
+.sv-note{max-width:900px;margin:36px auto 0;padding:20px 20px 8px;border-top:1px solid #d6dde6;font-size:16px;line-height:1.6;color:#2c3440}
+.sv-note .wrap{max-width:none;padding:0}
+.sv-note li{font-size:16px!important}
+.hb-foot .hb-name{font-size:16px}
+.hbx-tools{margin-bottom:14px}
+.hbx-shelfwrap+.hb-foot{margin-top:0}
+.hbx-shelf details.hbx-list li,.hbx-shelf details.hbx-list p{font-size:16px!important}
+</style>
+</head>
+<body>
+<div class="hbx-top"><div class="hb-bar"><a href="https://webercountyhive.substack.com/" target="_blank" rel="noopener"><img src="uhp-badge.png" alt="Utah Hive Politics logo"><span><span class="hb-name">Utah Hive Politics</span><span class="hb-sub">from the publisher of The Weber County Hive</span><span class="hb-line-top">The people's publication. We investigate what's best for the public as a whole, not any party or special interest.</span></span></a></div>
+<div class="hbx-slim"><span>Surveillance · SV 100.13</span><span><a href="index.html">← All Surveillance articles</a> · <a href="https://weber-county-hive.github.io/-weber-county-hive-index/">← Hive library (every repo)</a></span></div></div>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="breadcrumb"><a href="index.html">The Weber County Hive</a> &rsaquo; Surveillance Series &rsaquo; Article 13</div>
+    <div class="kicker">Article 13 &middot; Update, December 2026</div>
+    <h1>Where Utah's License Plate Data Goes, and What the Public Can See</h1>
+    <p class="subhead">Utah law protects identifiable license plate reader data maintained by government agencies. When a vendor hosts the data, who owns or maintains it still matters. A proposed 2027 bill would require law enforcement agencies to retain ownership and control of data from covered surveillance tools and make audits containing anonymized data public. The bill leaves open a statewide question raised by Utah&rsquo;s Privacy Commission: what limits should apply when agencies outside Utah search plate data collected here?</p>
+    <p class="hbx-dates">Posted Dec. 17, 2026</p>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="num">Protected</div><div class="lbl">GRAMA class for plate data a government agency keeps (Utah Code &sect; 41-6a-2004)</div></div>
+      <div class="hero-stat"><div class="num">9 months</div><div class="lbl">general ceiling for keeping government-held plate data, with listed exceptions</div></div>
+      <div class="hero-stat"><div class="num">4</div><div class="lbl">state bodies that took up plate readers Sept.&ndash;Dec. 2026</div></div>
+      <div class="hero-stat"><div class="num">S.B. 34</div><div class="lbl">2027 bill; committee draft recommended Nov. 18, 2026, 11&ndash;0, 3 absent</div></div>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="wrap">
+
+    <section id="law">
+      <div class="eyebrow">Start With the Law</div>
+      <h2 class="section-title">What Utah law says about plate data</h2>
+      <p class="section-sub">Three parts of Utah's Automatic License Plate Reader System Act, read side by side with the state's public records law (GRAMA).</p>
+      <div class="table-wrap"><table class="data who-gets">
+        <thead><tr><th>Who</th><th>What Utah law allows</th><th>Law</th></tr></thead>
+        <tbody>
+          <tr><td><b>You, the public</b></td><td>You can file a request with the agency. Identifiable plate data is a <b>protected record</b>, released only under GRAMA&rsquo;s protected-record rules, a court disclosure order or a warrant. Data with no specific plates can be released for planning and statistics.</td><td>&sect; 41-6a-2004</td></tr>
+          <tr><td><b>The agency that owns it</b></td><td>Uses it only for the purposes the law lists. Keeps it <b>up to 9 months</b>, with listed exceptions, and must destroy data it does not need.</td><td>&sect;&sect; 41-6a-2003, -2004</td></tr>
+          <tr><td><b>Another Utah government agency</b></td><td>Can get access through a <b>memorandum of understanding</b>, only for uses the law allows.</td><td>&sect; 41-6a-2005(4)</td></tr>
+          <tr><td><b>An agency outside Utah</b></td><td>Not named in the law. Which agreements cover these searches is <b>not in the records we have</b>. The task force recommended no &ldquo;direct, bulk, or unrestricted access.&rdquo;</td><td>Task force report</td></tr>
+          <tr><td><b>A government agency, for data a private company owns</b></td><td>Needs a <b>warrant or court order</b>, and only for authorized purposes.</td><td>&sect; 41-6a-2005(5)</td></tr>
+        </tbody></table></div>
+      <details class="more"><summary>Tap to read the details and sources</summary>
+
+      <div class="finding-block">
+        <p class="q">1. When police hold it: a protected record</p>
+        <p>Utah Code &sect; 41-6a-2004(1)(a) says captured plate data, "in accordance with Section 63G-2-305, is a protected record under Title 63G, Chapter 2, Government Records Access and Management Act, if the captured plate data is maintained by a governmental entity." A protected record is not open to the general public. The same section says it may be disclosed only under GRAMA's rules for protected records (&sect; 63G-2-202), a court disclosure order, or a warrant. Anyone can still file a request with the agency; a request for one vehicle's plate history is not a routine right of access. The law also lets agencies keep and release aggregate data for planning and statistics, as long as specific plates are not kept or released (&sect; 41-6a-2004(2)).</p><p><b>How long:</b> nine months is the general ceiling for government-held plate data (&sect; 41-6a-2004(1)(c)), with exceptions for a preservation request, a court disclosure order or a warrant. Toll data may be kept as long as needed to collect a toll (&sect; 41-6a-2004(3)). Data not needed for an authorized purpose must be destroyed as soon as reasonably possible (&sect; 41-6a-2004(4)).</p>
+      </div>
+      <div class="finding-block">
+        <p class="q">2. When a vendor hosts it: ownership matters</p>
+        <p>Where the server sits does not decide GRAMA coverage by itself. GRAMA defines a record as material that is "prepared, owned, received, or retained by a governmental entity" (&sect; 63G-2-103). So plate data an agency owns stays the agency's record even when a vendor hosts it. Data that truly belongs to a private party is different: a government agency may obtain it only with a warrant or through the statute's court-order procedure, and only for authorized purposes (&sect; 41-6a-2005(5); first added by S.B. 222 in 2014). Utah agencies may also share access with other government agencies by memorandum of understanding, limited to uses the law allows (&sect; 41-6a-2005(4)). A GRAMA request goes to the agency, not the vendor.</p>
+      </div>
+      <div class="finding-block">
+        <p class="q">3. The record that a search happened</p>
+        <p>A 2023 law (S.B. 250) required agencies to track searches. Utah Code &sect; 41-6a-2005(6) now requires each agency to record the number of searches by the agency, its employees or agents, and the crime type and incident number for each one, kept at least five years. These search records are a different record from the plate data itself. For what one county's release shows, see <a href="#weber">What Weber County's records show</a> below.</p>
+      </div>
+          </details>
+    </section>
+
+<style id="readable-sizes">
+  .eyebrow{font-size:15px !important;letter-spacing:.08em}
+  .kicker,.breadcrumb,.breadcrumb *,.hbx-dates,.hero-stat .lbl,.tl-date,.who,th,.filter-btn,.hb-sub,.hb-line-top,.hb-small,.hb-small *,.hb-foot a,details.sources summary{font-size:16px !important}
+  .tl-tag,.hb-tag{font-size:14.5px !important}
+  .wide-only{display:none} .narrow-only{display:block}
+  .steps{font-size:19px;line-height:1.55;padding-left:1.3em;margin:18px 0}
+  .steps>li{margin:0 0 14px} .steps ul{margin:8px 0 0 0;padding-left:1.1em} .steps ul li{margin:6px 0}
+  .st{display:inline-block;padding:2px 8px;border-radius:6px;margin-top:4px}
+  .st.red{background:#fdecea;border:1px solid #b3261e} .st.gold{background:#f4ecd6;border:1px solid #8a6a1f} .st.green{background:#e9efe7;border:1px solid #3f5d45} .st.gray{background:#eef0f3;border:1px solid #5b6573}
+  .chart-list{display:none;list-style:none;padding:0;margin:14px 0;font-size:18px;line-height:1.45}
+  .chart-list li{margin:0 0 16px} .chart-list .bar{display:block;height:22px;border-radius:4px;margin-bottom:6px}
+  @media (max-width:640px){ .chart-wide{display:none} .chart-list{display:block} }
+  details.more{margin:18px 0 0;border:1px solid #d9dee5;border-radius:8px;padding:10px 16px;background:#fbfcfd}
+  details.more summary{cursor:pointer;font-weight:700;font-size:17px;color:#1c2430;padding:6px 0}
+  .who-gets td{font-size:18px;line-height:1.5;vertical-align:top} .who-gets td:last-child{white-space:nowrap;font-size:16px}
+  .mini-h{font-size:21px;margin:26px 0 10px}
+  .qcards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+  .qcard{border:1px solid #d9dee5;border-top:4px solid #1c2430;border-radius:8px;padding:12px 14px;background:#fff}
+  .qq{font-weight:700;font-size:18px;margin-bottom:6px} .qa{font-size:17px;line-height:1.45}
+  .split{display:flex;height:64px;border-radius:8px;overflow:hidden;border:1px solid #c9ced6}
+  .split-out{background:#1c2430;color:#fff;font-size:17px;font-weight:600;display:flex;align-items:center;padding:0 14px}
+  .split-in{background:#a9812f}
+  .split-note{font-size:17px;margin-top:8px}
+  .shows{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:8px}
+  @media (max-width:640px){.shows{grid-template-columns:1fr}}
+  .shows .col{border-radius:8px;padding:12px 16px;border:1px solid #d9dee5}
+  .shows .yes{background:#eef4ee} .shows .no{background:#f4f5f7}
+  .colh{font-weight:700;font-size:19px;margin-bottom:6px}
+  .shows ul{margin:0;padding-left:0;list-style:none;font-size:18px;line-height:1.5}
+  .shows .yes li::before{content:"\2713  ";font-weight:700;color:#3f5d45}
+  .shows .no li::before{content:"\2014  ";color:#5b6573}
+  .shows li{margin:6px 0}
+  .chain{list-style:none;padding:0;margin:16px 0 22px;display:flex;flex-wrap:wrap;gap:10px;counter-reset:c}
+  .chain li{flex:1 1 150px;border:1px solid #d9dee5;border-left:4px solid #a9812f;border-radius:8px;padding:10px 12px;font-size:17px;line-height:1.4;background:#fff}
+  .chain .cd{display:block;font-weight:700;font-size:18px;color:#1c2430;margin-bottom:4px}
+  @media (max-width:640px){.chain{flex-direction:column}}
+  .qcard .qa{border:0 !important;background:none !important;padding:0 !important;color:#1c2430}
+  .shows .no, .shows .no *{color:#1c2430 !important} .shows .yes, .shows .yes *{color:#1c2430 !important}
+  .shows .yes li::before{color:#3f5d45 !important}
+  @media (max-width:640px){
+    .who-gets thead{display:none}
+    .who-gets, .who-gets tbody, .who-gets tr, .who-gets td{display:block;width:100%;box-sizing:border-box;min-width:0 !important}
+    .table-wrap:has(.who-gets){overflow:visible}
+    .who-gets tr{border:1px solid #d9dee5;border-radius:8px;margin:0 0 12px;padding:10px 12px;background:#fff}
+    .who-gets td{border:0 !important;padding:3px 0 !important;white-space:normal !important}
+    .who-gets td:last-child{color:#5b6573}
+  }
+  .lawlist{list-style:none;padding:0;margin:18px 0;font-size:19px;line-height:1.5}
+  .lawlist li{display:flex;gap:16px;padding:12px 0;border-bottom:1px solid #e3e6ea}
+  .lawlist .yr{flex:0 0 64px;font-weight:700;color:#1c2430}
+</style>
+    <section id="flow">
+      <div class="eyebrow">Follow One Plate</div>
+      <h2 class="section-title">Where the data goes, and what you can request at each stop</h2>
+      <p class="section-sub">Read top to bottom. Gold: protected, or would change under S.B. 34. Green: a record the law requires agencies to keep. Gray: an open question the records do not answer.</p>
+      <div class="mermaid-wrap wide-only">
+<pre class="mermaid">
+flowchart TD
+  A["A camera reads a plate"] --> B["Stored on the vendor's servers<br/>(hosted for the agency)"]
+  B --> C["The Utah agency that owns the data<br/>(posted terms: customer owns its Customer Data)"]
+  C --> D["Plate data and images<br/>Protected record, 41-6a-2004"]
+  C --> E["Search records<br/>kept at least 5 years, 41-6a-2005(6)"]
+  C --> H["S.B. 34 (2027): agency ownership and control;<br/>quarterly audits; anonymized audits public"]
+  C -->|"Memorandum of understanding,<br/>41-6a-2005(4)"| I["Other Utah government agencies"]
+  B --> F["Agencies outside Utah<br/>searching through the vendor's network"]
+  F --> G["Which agreements govern this,<br/>and who checks it: not in the records we have"]
+  P["Data a private company owns"] -->|"Warrant or court order,<br/>41-6a-2005(5)"| C
+  style G fill:#eef0f3,stroke:#5b6573
+  style D fill:#f4ecd6,stroke:#8a6a1f
+  style H fill:#f4ecd6,stroke:#8a6a1f
+  style E fill:#e9efe7,stroke:#3f5d45
+</pre>
+      </div>
+      <ol class="steps narrow-only">
+        <li><b>A camera reads a plate.</b></li>
+        <li><b>It is stored on the vendor's servers</b>, hosted for the agency. Flock's posted terms say the customer owns &ldquo;Customer Data,&rdquo; which they define to leave out raw footage.</li>
+        <li><b>The Utah agency that owns the data:</b>
+          <ul>
+            <li>Plate data and images: <span class="st gold">protected record, &sect; 41-6a-2004</span></li>
+            <li>Search records: <span class="st green">kept at least five years, &sect; 41-6a-2005(6)</span></li>
+            <li>Sharing with other Utah government agencies: by memorandum of understanding, &sect; 41-6a-2005(4)</li>
+            <li>S.B. 34 (2027) would add: <span class="st gold">agency ownership and control; quarterly audits; anonymized audits public</span></li>
+          </ul></li>
+        <li><b>Agencies outside Utah</b> searching through the vendor's network. <span class="st gray">Which agreements govern this, and who checks it, is not in the records we have.</span></li>
+        <li><b>Data a private company owns:</b> a Utah agency needs a warrant or court order to get it, &sect; 41-6a-2005(5).</li>
+      </ol>
+      <p style="margin-top:14px;">The Utah Privacy Commission's task force, in a report the full Commission approved Oct. 14, 2026, recommended that Utah government plate data not be contributed to national or international services that combine it with non-Utah data; that out-of-state agencies not be granted "direct, bulk, or unrestricted access to Utah ALPR databases"; and that vendors be defined as "custodians or processors who do not acquire independent rights" to the data. Those are recommendations. None of them is law yet.</p>
+    </section>
+
+    <section id="laws">
+      <div class="eyebrow">Selected Bills Since 2013</div>
+      <h2 class="section-title">Selected Utah plate reader bills and proposals</h2>
+      <p class="section-sub">The bills in the Legislature's own history of the law (2013&ndash;2024), plus a 2026 bill that did not pass and a 2027 proposal.</p>
+      <ol class="lawlist">
+        <li><span class="yr">2013</span><span><b>S.B. 196</b> sets the first rules for plate readers</span></li>
+        <li><span class="yr">2014</span><span><b>S.B. 51</b> adds transit districts</span></li>
+        <li><span class="yr">2014</span><span><b>S.B. 222</b> requires a warrant or court order for privately held data</span></li>
+        <li><span class="yr">2020</span><span><b>H.B. 128</b> adds colleges and universities</span></li>
+        <li><span class="yr">2022</span><span><b>H.B. 443</b> adds the Utah Inland Port Authority</span></li>
+        <li><span class="yr">2023</span><span><b>S.B. 250</b> requires tracking searches and posting policies</span></li>
+        <li><span class="yr">2024</span><span><b>S.B. 45</b> allows plate reader access to UCJIS</span></li>
+        <li><span class="yr">2026</span><span><b>H.B. 327</b> returned to the Rules Committee March 3; no final passage</span></li>
+        <li><span class="yr">2027</span><span><b>S.B. 34</b> proposed: agency ownership and control, audits, anonymized audits public</span></li>
+      </ol>
+    </section>
+
+    <section id="retention">
+      <div class="eyebrow">How Long It Is Kept</div>
+      <h2 class="section-title">How long each kind of record is kept</h2>
+      <p class="section-sub">Plate data and search records are different records with different clocks. Days, on a scale that stretches the short bars so they can be seen. Tap a bar for the source.</p>
+      <div class="chart-wide" style="height:430px;"><canvas id="chartRetention" role="img" aria-label="Bar chart: plate data, 21 days task force proposal, 30 days Weber's order form, about 270 days state general ceiling; records about searches, at least 1,825 days search records, 3,650 days S.B. 34 audits"></canvas></div>
+      <ul class="chart-list">
+        <li><span class="bar" style="width:10%;background:#3f5d45"></span><b>21 days</b> &middot; Plate data: task force proposed baseline (9-month pilot possible through June 2028)</li>
+        <li><span class="bar" style="width:14%;background:#a9812f"></span><b>30 days</b> &middot; Plate data: Weber order form retention period</li>
+        <li><span class="bar" style="width:40%;background:#1c2430"></span><b>About 270 days (9 months)</b> &middot; Plate data: state general ceiling, with exceptions</li>
+        <li><span class="bar" style="width:75%;background:#4f5866"></span><b>At least 1,825 days (5 years)</b> &middot; Search records: state minimum</li>
+        <li><span class="bar" style="width:100%;background:#7a8594"></span><b>3,650 days (10 years)</b> &middot; Audits: S.B. 34, proposed</li>
+      </ul>
+    </section>
+
+    <section id="weber">
+      <div class="eyebrow">One County as an Example</div>
+      <h2 class="section-title">What Weber County&rsquo;s records show</h2>
+      <p class="section-sub">One county&rsquo;s records can illustrate the statewide question. They cannot answer it for every Utah agency.</p>
+      <h3 class="mini-h">The contract terms, five questions</h3>
+      <div class="qcards">
+        <div class="qcard"><div class="qq">Who owns the data?</div><div class="qa">The customer owns its &ldquo;Customer Data&rdquo; (&sect; 4.1)</div></div>
+        <div class="qcard"><div class="qq">What is left out?</div><div class="qa">Raw footage is not &ldquo;Customer Data&rdquo;</div></div>
+        <div class="qcard"><div class="qq">What can Flock do?</div><div class="qa">Use certain material &ldquo;for any purpose&rdquo;; it may not sell Customer Data (&sect;&sect; 4.1, 5.2)</div></div>
+        <div class="qcard"><div class="qq">How long is it kept?</div><div class="qa">30 days on the order form</div></div>
+        <div class="qcard"><div class="qq">Is it signed?</div><div class="qa">Not the copy we have; a Feb. 17, 2026 amendment was on the agenda</div></div>
+      </div>
+      <h3 class="mini-h">Who ran the 5.1 million searches</h3>
+      <div class="split" role="img" aria-label="About 97 percent of queries from outside Utah, about 3 percent from inside Utah">
+        <div class="split-out" style="width:97%">About 97% from outside Utah (about 4.9 million)</div><div class="split-in" style="width:3%"></div>
+      </div>
+      <p class="split-note">About 3% from inside Utah. 3,343 agencies in all. Count by the Utah Civic Compact, from the county&rsquo;s export; not our own count.</p>
+      <h3 class="mini-h">What one row of the search log shows</h3>
+      <div class="shows">
+        <div class="col yes"><div class="colh">Shows</div><ul><li>Weber&rsquo;s cameras were included in a network search</li><li>When the search ran (Feb. 2022&ndash;July 2026)</li></ul></div>
+        <div class="col no"><div class="colh">Does not show by itself</div><ul><li>That the search matched a Weber plate</li><li>That anyone viewed an image</li><li>That Weber staff ran the search</li><li>A crime type (Flock&rsquo;s export has no such field)</li></ul></div>
+      </div>
+      <details class="more"><summary>Tap to read the details and sources</summary>
+      <div class="finding-block">
+        <p class="q">The contract terms that have been posted</p>
+        <p>A presentation the Utah Civic Compact prepared for the Utah Privacy Commission&rsquo;s Sept. 8, 2026 meeting quotes Flock&rsquo;s terms. Section 4.1: rights in the Customer Data &ldquo;belong to and are retained solely by Customer,&rdquo; and &ldquo;Flock does not own and shall not sell Customer Data.&rdquo; The same terms say that, for clarity, Customer Data &ldquo;does not include the underlying raw Footage captured by the Flock Hardware.&rdquo; Section 5.2 gives Flock rights to use certain material &ldquo;for any purpose in Flock&rsquo;s sole discretion,&rdquo; and section 1.9 counts derivative works, outputs, analyses and models as Flock&rsquo;s own property. These are contract permissions. They do not show that any Weber plate history was sold, used for training or disclosed. The Weber County Sheriff&rsquo;s Office order form we reviewed (<a href="weber-hive-private-company-public-power.html">Article 6</a>) lists a 30-day retention period; that copy is unsigned. The Weber County Commission&rsquo;s <a href="https://www.webercountyutah.gov/commission/documents/uploads/1%20February%2017.%202026%20Agenda.docx">Feb. 17, 2026 agenda</a> listed an amendment to the county&rsquo;s Flock contract. The signed agreement and amendments in force today have not been posted with it, so current terms still need to be confirmed.</p>
+      </div>
+      <div class="finding-block">
+        <p class="q">The search log that was released</p>
+        <p>In response to a GRAMA request, the county released a Flock search-log export containing 5,171,087 rows, in 54 monthly files covering February 2022 through July 2026 (<a href="weber-hive-grama-gap.html">Article 4</a>). A row shows that Weber&rsquo;s cameras were included in a network query. It does not by itself show that the query returned a Weber plate hit, that anyone viewed an image, or that Weber staff ran the search. Flock&rsquo;s documented export format has no crime-type field, and incident number is a free-text field; whether the county keeps those records somewhere else has not been shown. The Utah Civic Compact&rsquo;s presentation counted 3,343 agencies running those queries, about 97% of them from outside Utah. That is the group&rsquo;s analysis of the export.</p>
+      </div>
+      <div class="finding-block">
+        <p class="q">What this leaves open, statewide</p>
+        <p>Which Utah agencies share access to their camera data, under what agreements, and whether any statewide body checks that the sharing follows Utah law. Answering that takes records from the state and other Utah agencies, not one county.</p>
+      </div>
+          </details>
+    </section>
+
+    <section id="asking">
+      <div class="eyebrow">What People Keep Asking</div>
+      <h2 class="section-title">The same questions, city after city</h2>
+      <p class="section-sub">These questions come up again and again at council meetings and in comments, in Utah and across the country. Here is what the Utah records on this page say about each one.</p>
+      <div class="ask-grid">
+        <div class="ask-card"><h4>&ldquo;Can I get the records of where my car was seen?&rdquo;</h4><p>You can ask the agency, but it is not a routine right of access. Identifiable plate data a government keeps is a protected record, released only under GRAMA&rsquo;s protected-record rules, a court disclosure order or a warrant (&sect; 41-6a-2004). Aggregate data with no specific plates can be released for planning and statistics.</p></div>
+        <div class="ask-card"><h4>&ldquo;Once it leaves the agency, who controls it?&rdquo;</h4><p>The task force recommended no &ldquo;direct, bulk, or unrestricted access to Utah ALPR databases&rdquo; for out-of-state agencies and no sharing into national services that mix in non-Utah data. Those are recommendations. S.B. 34&rsquo;s text does not include out-of-state limits.</p></div>
+        <div class="ask-card"><h4>&ldquo;Is our data being sold?&rdquo;</h4><p>Utah law says a governmental entity &ldquo;may not sell captured plate data for any purpose.&rdquo; S.B. 34 would require that no data can be sold, leased or used by anyone outside law enforcement (lines 106&ndash;109). Flock&rsquo;s posted terms say the customer owns its data and Flock &ldquo;shall not sell&rdquo; it, while giving Flock other use rights (see Weber&rsquo;s records above).</p></div>
+        <div class="ask-card"><h4>&ldquo;How long do they keep it?&rdquo;</h4><p>Nine months is the state&rsquo;s general ceiling for government-held plate data, with listed exceptions. Weber&rsquo;s order form lists 30 days. The task force proposed 21 days. Search records are a separate record, kept at least five years. See the chart above.</p></div>
+        <div class="ask-card"><h4>&ldquo;Who checks the people doing the searching?&rdquo;</h4><p>Since 2023, agencies must log each search. S.B. 34 would add individual logins, quarterly audits the agency (not the vendor) controls, and public anonymized audits kept 10 years.</p></div>
+        <div class="ask-card"><h4>&ldquo;Who is answering for this?&rdquo;</h4><p>The governor ordered the review Aug. 20. The Privacy Governing Board scheduled a work session for Dec. 17; no recording, minutes or outcome was posted when we checked at 11 a.m. that day. S.B. 34 goes to the 2027 session.</p></div>
+      </div>
+    </section>
+
+    <section id="timeline">
+      <div class="eyebrow">2026, In Order</div>
+      <h2 class="section-title">Timeline: click any date for the record</h2>
+      <p class="section-sub">Filter by who acted, then open an entry to see the source.</p>
+      <div class="filter-row" id="tl-filter"></div>
+      <div class="timeline" id="tl"></div>
+    </section>
+
+    <section id="sb34">
+      <div class="eyebrow">The 2027 Bill</div>
+      <h2 class="section-title">What S.B. 34 would change, and what it leaves as is</h2>
+      <p class="section-sub">S.B. 34, "Law Enforcement Technology Amendments," chief sponsor Sen. Calvin R. Musselman. On Nov. 18, 2026, the Law Enforcement and Criminal Justice Interim Committee recommended the draft that became S.B. 34 as a committee bill, on Sen. Don Ipson&rsquo;s motion, 11&ndash;0 with 3 absent (<a href="https://le.utah.gov/interim/2026/html/00004248.htm">minutes</a>; the bill&rsquo;s line 6 shows the same tally). This is a bill, not law; text can change during the 2027 session. The bill would take effect May 5, 2027 (line 360); its rules on using covered tools start July 1, 2027 (line 93).</p>
+      <div class="shows">
+        <div class="col yes"><div class="colh">Would change</div><ul>
+          <li>The agency owns and controls the data (lines 103&ndash;104)</li>
+          <li>Each user gets an individual login (116&ndash;117)</li>
+          <li>Quarterly audits the agency controls, not the vendor (120&ndash;122, 148)</li>
+          <li>Audits with anonymized data become public records (150&ndash;151)</li>
+          <li>Audits kept 10 years (153)</li>
+          <li>Check what the tool found before acting on it (143&ndash;146)</li>
+          <li>No sale, lease or use outside law enforcement (106&ndash;109)</li>
+          <li>No access for restricted foreign entities (126&ndash;128)</li>
+          <li>Posted policies, checked yearly by the Department of Criminal Justice</li>
+        </ul></div>
+        <div class="col no"><div class="colh">Stays the same</div><ul>
+          <li>Identifiable plate data stays a protected record</li>
+          <li>No new time limit for keeping the plate data itself</li>
+          <li>No specific limit on searches by agencies outside Utah or federal agencies</li>
+          <li>The task force&rsquo;s 21-day limit and AI-training limit are not in the text</li>
+        </ul></div>
+      </div>
+      <details class="more"><summary>Tap to read the details and sources</summary>
+      <div class="table-wrap">
+        <table class="data">
+          <thead><tr><th>Topic</th><th>What the bill text says</th><th>What it does not do</th></tr></thead>
+          <tbody>
+            <tr><td>Which tools</td><td>Covers license plate readers, facial recognition, biometric surveillance, imaging devices, location tracking, open-source data gathering, reverse-keyword and reverse-location data (lines 79&ndash;86).</td><td>&mdash;</td></tr>
+            <tr><td>Start date</td><td>"On or after July 1, 2027, a law enforcement agency may not use" a covered tool unless it meets the bill's privacy, security and access rules (line 93).</td><td>&mdash;</td></tr>
+            <tr><td>Ownership</td><td>The agency &ldquo;retains ownership and control over all data and information obtained or produced&rdquo; by the tool (lines 103&ndash;104).</td><td>&mdash;</td></tr>
+            <tr><td>Checking before acting</td><td>Before enforcement action based on a tool, an employee must conduct, or make a reasonable attempt to conduct, a verification of what it produced (lines 143&ndash;146).</td><td>&mdash;</td></tr>
+            <tr><td>Audits</td><td>Quarterly internal audit of each tool; individual logins so "specific access and queries can be traced to specific employees"; audits kept 10 years.</td><td>Does not set a retention limit for the plate data itself.</td></tr>
+            <tr><td>Public records</td><td>Agencies must "classify an audit &hellip; that contains anonymized data as a public record" (lines 150&ndash;151).</td><td>Leaves &sect; 41-6a-2004 in place; the bill amends only &sect;&sect; 63I-1-275 and 75E-2-202 and enacts &sect; 53-25-903 (lines 38&ndash;43). Identifiable plate data stays a protected record.</td></tr>
+            <tr><td>Vendors</td><td>The agency, "not the vendor or any other person connected with" the tool, controls the audit (lines 120&ndash;122). Data "can[not] be sold, leased" or used by anyone outside law enforcement (lines 106&ndash;109).</td><td>&mdash;</td></tr>
+            <tr><td>Who gets access</td><td>Bars sale, lease or access by a "restricted foreign entity" (lines 126&ndash;128).</td><td>Contains no specific limit on searches by out-of-state U.S. agencies or federal agencies.</td></tr>
+            <tr><td>Oversight</td><td>Agencies must post a use policy; the Department of Criminal Justice checks posting and reports noncompliance yearly.</td><td>&mdash;</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="margin-top:14px;">For comparison: the task force's other recommendations (a 21-day statewide retention limit with a nine-month pilot through June 2028, no vendor AI training on Utah data, and limits on out-of-state queries) do not appear in S.B. 34's text. Rep. Kristen Chevrier has a separate bill that KUTV (Nov. 18, 2026) described as requiring plate readers to meet state "privacy and security standards." She said, "I plan to set tighter guardrails than we currently have." As reported; we have not found a verified bill number or posted text for it yet.</p>
+          </details>
+    </section>
+
+    <section id="who">
+      <div class="eyebrow">Who Sits Where</div>
+      <h2 class="section-title">The four bodies, and the people on them</h2>
+      <ol class="chain">
+        <li><span class="cd">May 19</span>Rep. Chevrier asks the Privacy Commission for a review</li>
+        <li><span class="cd">Aug. 20</span>Gov. Cox orders a review of the rules</li>
+        <li><span class="cd">Sept. 23</span>Privacy Governing Board assigns members to the review</li>
+        <li><span class="cd">Oct. 14</span>Privacy Commission approves the task force report</li>
+        <li><span class="cd">Oct. 21</span>Government Operations committee hears the report</li>
+        <li><span class="cd">Nov. 18</span>Law Enforcement committee recommends the draft, 11&ndash;0</li>
+        <li><span class="cd">2027</span>S.B. 34 goes to the session</li>
+      </ol>
+      <div class="ask-grid">
+        <div class="ask-card">
+          <div class="who">Law Enforcement and Criminal Justice Interim Committee</div>
+          <ul>
+            <li>Chair: Sen. Calvin R. Musselman, primary sponsor of S.B. 34.</li>
+            <li>Sept. 16, 2026: staff presented the law's history.</li>
+            <li>Nov. 18, 2026: on Sen. Don Ipson&rsquo;s motion, recommended the draft that became S.B. 34, 11&ndash;0, 3 absent (<a href="https://le.utah.gov/interim/2026/html/00004248.htm">minutes</a>).</li>
+          </ul>
+        </div>
+        <div class="ask-card">
+          <div class="who">Government Operations Interim Committee</div>
+          <ul>
+            <li>Oct. 21, 2026: heard the Privacy Commission task force report.</li>
+            <li>Rep. Kristen Chevrier requested that report May 19, 2026. Her H.B. 327 was returned to the Rules Committee March 3 and did not pass.</li>
+          </ul>
+        </div>
+        <div class="ask-card">
+          <div class="who">Utah Privacy Commission</div>
+          <ul>
+            <li>May 19, 2026: Rep. Chevrier asked it to review plate readers on or before Sept. 30, 2026 (<a href="https://www.utah.gov/pmn/files/1435803.pdf">letter</a>).</li>
+            <li>Sept. 8, 2026: the Utah Civic Compact prepared a plate reader presentation for its meeting (<a href="https://www.utah.gov/pmn/files/1487785.pdf">slides on the state notice site</a>).</li>
+            <li>Its ALPR task force report says the Commission approved it Oct. 14 (<a href="https://le.utah.gov/interim/2026/pdf/00003858.pdf">report</a>).</li>
+          </ul>
+        </div>
+        <div class="ask-card">
+          <div class="who">Utah Privacy Governing Board</div>
+          <ul>
+            <li>Listed in the Sept. 23, 2026 minutes: Marvin Dodge (chair), John Dougall, Tina Cannon, Sen. Kirk Cullimore and Rep. David Shallenberger.</li>
+            <li>Sept. 23: voted for Dougall and Shallenberger to work with Chris Bramwell of the Office of Data Privacy on the review. The minutes note a committee bill file had been opened; Shallenberger said, "we need to look at all the technologies and apply this process."</li>
+            <li>Dec. 17: scheduled license plate reader work session. No recording, minutes or outcome was posted when we checked at 11 a.m. that day (<a href="https://www.utah.gov/pmn/files/1534097.pdf">past minutes</a>).</li>
+          </ul>
+        </div>
+      </div>
+      <p style="margin-top:14px;">One more connection in the law's history: a 2022 bill, H.B. 443, added the Utah Inland Port Authority to the list of entities allowed to use plate readers. See the Hive's <a href="https://weber-county-hive.github.io/committees/weber-hive-committee-alpr-oversight.html">Committee Watch page on ALPR oversight</a> for the bills that died in 2023&ndash;2026.</p>
+    </section>
+
+    <section id="map-section">
+      <div class="eyebrow">Where It Happened</div>
+      <h2 class="section-title">Map of this update's records</h2>
+      <p class="section-sub">Each pin is a meeting place or office named in the records on this page.</p>
+      <div id="map" role="region" aria-label="Map of meeting places named in this update"></div>
+      <p class="map-note">Pins mark the building, not a room.</p>
+    </section>
+
+    <section id="ask">
+      <div class="eyebrow">Your Turn</div>
+      <h2 class="section-title">Questions to ask, and who can answer them</h2>
+      <p class="section-sub">Public questions any resident can bring to a public comment period or send to a legislator.</p>
+      <div class="ask-grid">
+        <div class="ask-card">
+          <div class="who">Sen. Musselman (S.B. 34)</div>
+          <ul>
+            <li>Why does S.B. 34 make audits public but leave the out-of-state and federal access questions out?</li>
+            <li>Will the bill set a retention limit for the plate data itself?</li>
+          </ul>
+        </div>
+        <div class="ask-card">
+          <div class="who">Utah Privacy Governing Board</div>
+          <ul>
+            <li>What did the Dec. 17 work session decide, and when will the recording be posted?</li>
+            <li>Which of the task force's recommendations will the Board send to the Legislature?</li>
+          </ul>
+        </div>
+        <div class="ask-card">
+          <div class="who">Weber County Sheriff's Office</div>
+          <ul>
+            <li>Which out-of-state and federal agencies can search Weber County's cameras today?</li>
+            <li>Will the Sheriff's Office post the anonymized audits now, before S.B. 34 would require it?</li>
+            <li>Which signed Flock agreement and amendments are in force today?</li>
+          </ul>
+        </div>
+        <div class="ask-card">
+          <div class="who">Utah Department of Public Safety and the Office of Data Privacy</div>
+          <ul>
+            <li>Which Utah agencies share plate reader access, and under which memorandums of understanding?</li>
+            <li>Does any state office check that out-of-state searches of Utah data follow Utah law?</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <div class="takeaway">
+      <div class="eyebrow">The Throughline</div>
+      <p class="big">Identifiable plate data a Utah agency keeps is a protected record, and a vendor hosting it does not change who owns it. S.B. 34 would require agencies to own and control the data and would make anonymized audits public. It leaves the statewide question open: which agencies outside Utah can search plate data collected here, under what agreements, and who checks.</p>
+    </div>
+
+  </div>
+</main>
+
+<div class="sv-note">
+  <div class="wrap">
+    <details class="sources">
+      <summary>Sources (click to open)</summary>
+      <ul class="sources-list">
+        <li>Utah Code &sect;&sect; 41-6a-2001 to -2006, Automatic License Plate Reader System Act; &sect; 41-6a-2004(1)(a) protected record language (<a href="https://le.utah.gov/xcode/Title41/Chapter6A/C41-6a-P20_1800010118000101.pdf">le.utah.gov</a>)</li>
+        <li>Legislative Research and General Counsel, "Legislative History: Automatic License Plate Readers (ALPRs)," Taylor Calabrese, Law Enforcement and Criminal Justice Interim Committee, Sept. 16, 2026 (<a href="https://le.utah.gov/interim/2026/pdf/00003364.pdf">le.utah.gov</a>)</li>
+        <li>Utah Privacy Commission ALPR Task Force, "Automatic License Plate Reader Privacy Concerns," approved Oct. 14, 2026; heard in Government Operations Interim Committee Oct. 21, 2026 (<a href="https://le.utah.gov/interim/2026/pdf/00003858.pdf">le.utah.gov</a>; also <a href="https://www.utah.gov/pmn/files/1504441.pdf">utah.gov/pmn</a>)</li>
+        <li>Rep. Kristen Chevrier, request letter to the Utah Privacy Commission, May 19, 2026 (<a href="https://www.utah.gov/pmn/files/1435803.pdf">utah.gov/pmn</a>)</li>
+        <li>H.B. 327 (2026), License Plate Reader Amendments; Notice of Bill Returned to Rules Committee, March 3, 2026 (<a href="https://pf.utleg.gov/public-web/sessions/2026GS/comreport/HB0327H02.pdf">pf.utleg.gov</a>; 1st Sub. text <a href="https://le.utah.gov/Session/2026/bills/introduced/HB0327S01.pdf">le.utah.gov</a>)</li>
+        <li>S.B. 34 (2027), Law Enforcement Technology Amendments, introduced text, read Dec. 17, 2026 (<a href="https://le.utah.gov/Session/2027/bills/introduced/SB0034.pdf">le.utah.gov</a>)</li>
+        <li>Utah Privacy Governing Board: Dec. 17, 2026 notice and agenda (<a href="https://www.utah.gov/pmn/sitemap/notice/1131497.html">notice</a>, <a href="https://www.utah.gov/pmn/files/1534095.pdf">agenda</a>); Sept. 23, 2026 minutes (<a href="https://www.utah.gov/pmn/files/1534097.pdf">utah.gov/pmn</a>)</li>
+        <li>Utah Code &sect; 63G-2-103, GRAMA definitions, &ldquo;record&rdquo; (<a href="https://le.utah.gov/xcode/Title63g/Chapter2/C63G-2-S103_2023050320230503.pdf">le.utah.gov</a>)</li>
+        <li>Law Enforcement and Criminal Justice Interim Committee, Nov. 18, 2026: <a href="https://le.utah.gov/Interim/2026/html/00003998.htm">agenda</a>, <a href="https://le.utah.gov/interim/2026/html/00004248.htm">minutes</a>, <a href="https://le.utah.gov/interim/2026/pdf/00004029.pdf">committee draft</a></li>
+        <li>Utah Civic Compact, presentation prepared for the Utah Privacy Commission, &ldquo;ALPR Technology,&rdquo; Sept. 8, 2026 (<a href="https://www.utah.gov/pmn/files/1487785.pdf">utah.gov/pmn</a>)</li>
+        <li>Weber County Commission agenda, Feb. 17, 2026, item 9 (<a href="https://www.webercountyutah.gov/commission/documents/uploads/1%20February%2017.%202026%20Agenda.docx">webercountyutah.gov</a>)</li>
+        <li>KSL, &ldquo;Utah governor &lsquo;deeply troubled&rsquo; by Flock camera concerns, orders privacy review,&rdquo; Aug. 20, 2026 (<a href="https://www.ksl.com/article/51611920">ksl.com</a>)</li>
+        <li>KUTV, "ALPR bill surfaces at Utah Capitol, at least one more on the way," Nov. 18, 2026 (<a href="https://kutv.com/news/local/alpr-bill-surfaces-at-utah-capitol-at-least-one-more-on-the-way">kutv.com</a>)</li>
+        <li>Weber County GRAMA production, 5,171,087-row search log, as analyzed in <a href="weber-hive-grama-gap.html">Article 4</a>; Flock&ndash;WCSO terms as cited in <a href="weber-hive-private-company-public-power.html">Article 6</a></li>
+      </ul>
+    </details>
+    <p style="margin-bottom:0; margin-top:16px;">Part of the Weber County Hive surveillance series. <a href="index.html">All articles</a> &nbsp;|&nbsp; <a href="weber-hive-questions-residents-ask.html">&larr; Article 12: The Questions Residents Keep Asking</a> &nbsp;|&nbsp; <a href="https://weber-county-hive.github.io/Bill-Tracker/weber-hive-2027-bill-files.html">2027 bill files &rarr;</a></p>
+  </div>
+</div>
+<div class="hbx-shelfwrap"><div class="in"><div class="hbx-shelf" id="hbx-shelf"></div></div></div>
+<div class="hb-foot"><img src="hive-bee.png" alt=""><span class="hb-name">Utah Hive Politics</span><span class="hb-sub">from the publisher of The Weber County Hive</span><span class="hb-tag">Independent &middot; Accountability &middot; Journalism</span><p class="hb-line">The Weber County Hive and Utah Hive Politics: the people's publication. We investigate what's best for the public as a whole, not for any party or special interest group. We report public records. You decide.</p><p class="hb-tips"><a class="hb-btn" href="https://weber-county-hive.github.io/-weber-county-hive-index/tips.html#send">Send a tip</a><a class="hb-btn hb-btn2" href="https://weber-county-hive.github.io/-weber-county-hive-index/tips.html">Tips we checked</a><a class="hb-btn hb-btn2" href="https://weber-county-hive.github.io/-weber-county-hive-index/tips.html#send">See a mistake? Tell us</a></p><p class="hb-small">We never name tipsters. When we correct a page, the fix and its date are shown on the page.</p><p class="hb-small"><a href="index.html">All Surveillance articles</a> · <a href="https://weber-county-hive.github.io/-weber-county-hive-index/">Master Index (Hive library)</a> · <a href="https://webercountyhive.substack.com/">Read on Substack</a></p></div>
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script type="module">
+  import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+  mermaid.initialize({ startOnLoad:true, theme:'base', themeVariables:{ fontSize:'22px', primaryColor:'#f5f7fa', primaryBorderColor:'#a9812f', primaryTextColor:'#1c2430', lineColor:'#7c5f22' }, flowchart:{ useMaxWidth:false, nodeSpacing:30, rankSpacing:50 } });
+</script>
+<script>
+const events = [
+  {d:"Mar. 3", t:"H.B. 327 returned to the Rules Committee", tag:"utah", b:"The House Law Enforcement and Criminal Justice Committee returned Rep. Kristen Chevrier's license plate reader bill to the Rules Committee. The notice's vote line reads \u201cVoting: --.\u201d", s:"Notice of Bill Returned to Rules Committee, March 3, 2026"},
+  {d:"May 19", t:"Chevrier asks the Privacy Commission for a review", tag:"board", b:"Rep. Chevrier asked the Utah Privacy Commission to review license plate reader practices and recommend changes to her 1st Substitute H.B. 327 before Sept. 30, 2026, for the 2027 session.", s:"Chevrier letter, May 19, 2026"},
+  {d:"Aug. 20", t:"Gov. Cox asks for a review", tag:"board", b:"Gov. Cox said he asked the Privacy Governing Board and Privacy Commission for \u201ca review of all of our rules and regulations around these cameras.\u201d See Article 11.", s:"KSL, Aug. 20, 2026"},
+  {d:"Sept. 16", t:"Law Enforcement committee hears the law's history", tag:"utah", b:"Staff walked through every license plate reader law since 2013, including the 2014 warrant-or-court-order rule for privately held data and the 2022 addition of the Utah Inland Port Authority as an authorized user.", s:"LRGC presentation, Sept. 16, 2026"},
+  {d:"Sept. 23", t:"Privacy Governing Board meets", tag:"board", b:"The task force proposed a 21-day retention baseline, no vendor AI training, and audit logs available through GRAMA. The Board voted for Dougall and Shallenberger to work with the Office of Data Privacy. The minutes note a committee bill file had been opened.", s:"Board minutes, Sept. 23, 2026"},
+  {d:"Oct. 14", t:"Privacy Commission task force report approved", tag:"board", b:"The report says the Commission approved it Oct. 14. Its recommendations: vendors as custodians only, no national aggregation of Utah data, limits on out-of-state access, 21-day retention with a nine-month pilot.", s:"Task force report"},
+  {d:"Oct. 21", t:"Government Operations committee hears the report", tag:"utah", b:"The report was presented to the Government Operations Interim Committee.", s:"Task force report, le.utah.gov"},
+  {d:"Nov. 18", t:"Committee recommends the draft that became S.B. 34", tag:"utah", b:"On Sen. Don Ipson\u2019s motion, the Law Enforcement and Criminal Justice Interim Committee recommended \u201cLaw Enforcement Technology Amendments\u201d as a committee bill, 11\u20130, 3 absent.", s:"Committee minutes, Nov. 18, 2026"},
+  {d:"Nov. 18", t:"An unnamed ALPR bill surfaces", tag:"utah", b:"KUTV reported an ALPR bill with no lawmaker attached, and said Rep. Chevrier has a separate measure requiring plate readers to meet state \u201cprivacy and security standards.\u201d", s:"KUTV, Nov. 18, 2026"},
+  {d:"Dec.", t:"S.B. 34 introduced text online (posting date not shown; we read it Dec. 17)", tag:"utah", b:"Law Enforcement Technology Amendments, Sen. Musselman. Agency ownership and control of data; quarterly audits the agency controls; anonymized audits public; verification before enforcement action.", s:"S.B. 34 introduced text"},
+  {d:"Dec. 15", t:"Board posts the Dec. 17 agenda", tag:"board", b:"Agenda includes Office of Data Privacy and State Auditor presentations and a license plate reader work session with vendor submissions and a law enforcement presentation.", s:"Utah Public Notice Website"},
+  {d:"Dec. 17", t:"Board's scheduled license plate reader work session", tag:"board", b:"Scheduled 9 a.m. to noon, Senate Building Room 220 and Zoom. No recording, minutes or outcome was posted as of 11 a.m. Dec. 17. We will add what was said when it is.", s:"Utah Public Notice Website"}
+];
+const tagLabels = {all:"All", utah:"Legislature", board:"Privacy Board & Commission"};
+let active = "all";
+function renderTL(){
+  const tl = document.getElementById('tl');
+  tl.innerHTML = "";
+  events.filter(e => active==="all" || e.tag===active).forEach((e,i) => {
+    const wrap = document.createElement('div'); wrap.className="tl-item";
+    const id = "tlb"+i+e.tag;
+    const cls = e.tag==="board" ? "legal" : "utah";
+    wrap.innerHTML = '<button class="tl-btn" aria-expanded="false" aria-controls="'+id+'"><span class="tl-date">'+e.d+'</span><span class="tl-title">'+e.t+'</span><span class="tl-tag '+cls+'">'+tagLabels[e.tag]+'</span></button>' +
+      '<div class="tl-body" id="'+id+'">'+e.b+'<span class="src">Source: '+e.s+'</span></div>';
+    const btn = wrap.querySelector('button'), body = wrap.querySelector('.tl-body');
+    btn.addEventListener('click', () => { const o = body.classList.toggle('open'); btn.setAttribute('aria-expanded', o); });
+    tl.appendChild(wrap);
+  });
+}
+const f = document.getElementById('tl-filter');
+Object.keys(tagLabels).forEach(k => {
+  const b = document.createElement('button'); b.className = 'filter-btn' + (k==="all"?" active":""); b.textContent = tagLabels[k];
+  b.addEventListener('click', () => { active=k; document.querySelectorAll('#tl-filter .filter-btn').forEach(x=>x.classList.remove('active')); b.classList.add('active'); renderTL(); });
+  f.appendChild(b);
+});
+renderTL();
+
+const pins = [
+  [40.7776,-111.8882,"Utah State Capitol, Senate Building","Privacy Governing Board meetings, Room 220 (Sept. 23 and Dec. 17, 2026). Interim committees meet on the Capitol complex."],
+  [41.2398,-112.0067,"Weber County Sheriff's Office, 1400 Depot Dr., Ogden","Customer on the Flock order form; source of the 5,171,087-row search log."]
+];
+if (window.L) {
+  const map = L.map('map', {scrollWheelZoom:false}).setView([41.0,-111.95],9);
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {maxZoom:18, attribution:'&copy; OpenStreetMap contributors'}).addTo(map);
+  pins.forEach(p => L.marker([p[0],p[1]]).addTo(map).bindPopup('<strong>'+p[2]+'</strong><br>'+p[3]));
+} else {
+  document.getElementById('map').innerHTML = '<ul style="padding:16px 32px;">' + pins.map(p=>'<li><strong>'+p[2]+'</strong>: '+p[3]+'</li>').join('') + '</ul>';
+}
+</script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js"></script>
+<script>
+(function(){
+  var el=document.getElementById('chartRetention');
+  if(!window.Chart){ el.parentNode.innerHTML='<p>Plate data: task force proposed baseline 21 days; Weber County Sheriff Flock order form retention period 30 days; state general ceiling nine months (about 270 days). Records about searches: search records at least five years (1,825 days); S.B. 34 audits 10 years (3,650 days), proposed.</p>'; return; }
+  Chart.defaults.font.family='"Source Serif 4", Georgia, serif'; Chart.defaults.font.size=16; Chart.defaults.color='#1f2630';
+  var src=['Privacy Commission task force report, Oct. 2026: proposed baseline; participating agencies could use 9 months in a pilot ending June 2028','Weber County Sheriff\u2019s Office Flock order form: \u201cRetention Period: 30 Days\u201d (see Article 6)','Utah Code \u00a7 41-6a-2004(1)(c): general ceiling; exceptions for preservation requests, court orders, warrants and toll data','Utah Code \u00a7 41-6a-2005(6): search records kept \u201cfor at least five years\u201d','S.B. 34 (2027), line 153: retain all audits for 10 years (proposed)'];
+  new Chart(el,{type:'bar',data:{labels:[['Plate data:','task force proposal'],['Plate data:','Weber order form'],['Plate data:','state general ceiling'],['Search records:','state minimum'],['Audits:','S.B. 34 (proposed)']],datasets:[{data:[21,30,270,1825,3650],backgroundColor:['#3f5d45','#a9812f','#1c2430','#4f5866','#7a8594']}]},
+    options:{indexAxis:'y',maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:function(c){return c.raw.toLocaleString()+' days';},afterLabel:function(c){return src[c.dataIndex];}}}},
+      layout:{padding:{right:70}},scales:{x:{type:'logarithmic',min:10,max:5000,ticks:{display:false},grid:{display:false},title:{display:true,text:'Days (stretched scale)'}}}},plugins:[{id:'vals',afterDatasetsDraw:function(ch){var c=ch.ctx;c.save();c.font='bold 16px "Source Serif 4", Georgia, serif';c.fillStyle='#1c2430';c.textBaseline='middle';ch.getDatasetMeta(0).data.forEach(function(b,i){var v=ch.data.datasets[0].data[i];c.fillText(v.toLocaleString()+' days',b.x+8,b.y);});c.restore();}}]});
+})();
+</script>
+<script src="sv-shelf.js?v=2"></script>
+<script data-goatcounter="https://weberhive.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</body>
+</html>

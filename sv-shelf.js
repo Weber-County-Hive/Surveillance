@@ -76,6 +76,11 @@ var HBX = {
       "callNumber": "SV 100.12",
       "slug": "weber-hive-questions-residents-ask",
       "name": "The Questions Residents Keep Asking"
+    },
+    {
+      "callNumber": "SV 100.13",
+      "slug": "weber-hive-plate-data-grama",
+      "name": "Where Utah's License Plate Data Goes, and What the Public Can See"
     }
   ],
   "shelves": {
